@@ -2,7 +2,7 @@
   "name": "vscode-nufmt",
   "displayName": "vscode-nufmt",
   "description": "Formats Nushell documents with nufmt.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "a7ec5",
   "license": "MIT",
   "repository": {
@@ -27,13 +27,19 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "nufmt Path",
+      "title": "nufmt",
       "properties": {
         "nufmt.path": {
           "type": "string",
           "default": "nufmt",
           "scope": "machine-overridable",
           "description": "The path to the nufmt executable."
+        },
+        "nufmt.configPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Optional path to a nufmt configuration file (nufmt.nuon). Passed to nufmt with --config. Use an absolute path, or a path relative to the directory where nufmt runs. When empty, nufmt looks for nufmt.nuon in the project root."
         }
       }
     }

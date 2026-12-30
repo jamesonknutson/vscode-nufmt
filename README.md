@@ -14,7 +14,8 @@ This is a stopgap for [the missing formatter in vscode-nushell-lang](https://git
 ## Configuration
 
 - `nufmt.path` (default `nufmt`): `nufmt` executable, an absolute path or a bare name resolved through `PATH`.
-- `nufmt` runs at the project root; a `nufmt.nuon` there applies, and subdirectory configurations are ignored.
+- `nufmt.configPath` (default empty): optional path to an `nufmt.nuon` configuration file, passed to `nufmt` with `--config`. Use an absolute path, or a path relative to the directory where `nufmt` runs. This lets files outside the workspace use a configuration, and it overrides the default lookup. When empty, `nufmt` looks for `nufmt.nuon` in the project root.
+- `nufmt` runs at the project root; without `nufmt.configPath`, a `nufmt.nuon` there applies, and subdirectory configurations are ignored.
 
 ## Limitations
 

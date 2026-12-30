@@ -5,6 +5,7 @@ const TIMEOUT_MS = 15_000;
 
 export interface NufmtRequest {
   readonly executable: string;
+  readonly configPath?: string;
   readonly cwd: string | undefined;
   readonly input: string;
   readonly signal: AbortSignal;
@@ -29,7 +30,11 @@ export class NufmtError extends Error {
 
 export function formatWithNufmt(request: NufmtRequest): Promise<NufmtResult> {
   return new Promise<NufmtResult>((resolve, reject) => {
-    const child = spawn(request.executable, ["--stdin"], {
+    const args = ["--stdin"];
+    if (request.configPath !== undefined) {
+      args.push("--config", request.configPath);
+    }
+    const child = spawn(request.executable, args, {
       cwd: request.cwd,
       windowsHide: true,
     });
@@ -44,7 +49,7 @@ export function formatWithNufmt(request: NufmtRequest): Promise<NufmtResult> {
         Buffer.concat(stderr).toString("utf8"),
       ).trim();
       const lines = [
-        `command: ${request.executable} --stdin`,
+        `command: ${[request.executable, ...args].join(" ")}`,
         `cwd: ${request.cwd ?? "not set"}`,
         `outcome: ${outcome}`,
       ];

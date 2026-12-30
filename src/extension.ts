@@ -2,7 +2,12 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { formatWithNufmt, NufmtError, NufmtResult } from "./nufmt";
-import { DEFAULT_EXECUTABLE, SETTING_PATH } from "./settings";
+import {
+  DEFAULT_CONFIG_PATH,
+  DEFAULT_EXECUTABLE,
+  SETTING_CONFIG_PATH,
+  SETTING_PATH,
+} from "./settings";
 
 const LANGUAGE_ID = "nushell";
 const OUTPUT_CHANNEL = "Nushell Formatter";
@@ -43,6 +48,7 @@ class NushellFormattingProvider
     try {
       result = await formatWithNufmt({
         executable: executableFor(document),
+        configPath: configPathFor(document),
         cwd: workingDirectoryFor(document),
         input: original,
         signal: controller.signal,
@@ -92,6 +98,14 @@ function executableFor(document: vscode.TextDocument): string {
     .get<string>(SETTING_PATH, DEFAULT_EXECUTABLE)
     .trim();
   return configured.length > 0 ? configured : DEFAULT_EXECUTABLE;
+}
+
+function configPathFor(document: vscode.TextDocument): string | undefined {
+  const configured = vscode.workspace
+    .getConfiguration(undefined, document.uri)
+    .get<string>(SETTING_CONFIG_PATH, DEFAULT_CONFIG_PATH)
+    .trim();
+  return configured.length > 0 ? configured : undefined;
 }
 
 function workingDirectoryFor(
